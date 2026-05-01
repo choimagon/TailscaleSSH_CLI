@@ -41,7 +41,7 @@ macOS에서는 Tailscale 앱 또는 CLI가 설치되어 있어야 합니다.
 GitHub에서 받아서 설치합니다.
 
 ```bash
-git clone https://github.com/choimagon/tail-cli.git
+git clone https://github.com/choimagon/TailscaleSSH_CLI.git
 cd tail-cli
 npm link
 ```
