@@ -1,0 +1,16 @@
+{
+  "name": "tail-cli",
+  "version": "0.1.0",
+  "description": "Small interactive CLI for Tailscale status and SSH connections.",
+  "license": "MIT",
+  "main": "bin/tail-cli.js",
+  "bin": {
+    "tail-cli": "bin/tail-cli.js"
+  },
+  "scripts": {
+    "check": "node --check bin/tail-cli.js && node --check lib/colors.js && node --check lib/config.js && node --check lib/prompt.js && node --check lib/ssh.js && node --check lib/tailscale.js && node --check lib/ui.js && node --check lib/update.js"
+  },
+  "engines": {
+    "node": ">=12"
+  }
+}
