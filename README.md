@@ -42,11 +42,17 @@ GitHub에서 받아서 설치합니다.
 
 ```bash
 git clone https://github.com/choimagon/TailscaleSSH_CLI.git
-cd tail-cli
-npm link
+cd TailscaleSSH_CLI
+node bin/tail-cli.js setup
 ```
 
-`npm link`를 쓰지 않고 바로 실행할 수도 있습니다.
+`setup`은 `~/.local/bin/tail-cli` 실행 파일을 만듭니다. `tail-cli` 명령이 바로 잡히지 않으면 아래 줄을 `~/.bashrc` 또는 `~/.zshrc`에 추가한 뒤 터미널을 다시 열어주세요.
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+설치하지 않고 바로 실행할 수도 있습니다.
 
 ```bash
 node bin/tail-cli.js
@@ -66,6 +72,7 @@ CLI 안에서 사용할 수 있는 명령:
 /status
 /connect
 /update
+/setup
 /help
 /exit
 ```

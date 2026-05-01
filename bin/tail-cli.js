@@ -8,6 +8,7 @@ const { selectHost, askText } = require("../lib/prompt");
 const { getSavedUser, saveHostUser } = require("../lib/config");
 const { openSsh } = require("../lib/ssh");
 const { updateTailscale } = require("../lib/update");
+const { setupCommand } = require("../lib/setup");
 
 const PROMPT = `${COLOR.bold}${COLOR.crimson}tail-cli${COLOR.reset} ${COLOR.bold}${COLOR.white}>${COLOR.reset} `;
 
@@ -27,6 +28,11 @@ async function main() {
 
   if (command === "update") {
     await updateFlow();
+    return;
+  }
+
+  if (command === "setup") {
+    setupFlow();
     return;
   }
 
@@ -65,6 +71,9 @@ async function interactiveFlow(skipInitialStatus) {
       } else if (command === "update") {
         await updateFlow();
         showStatus = true;
+      } else if (command === "setup") {
+        setupFlow();
+        showStatus = false;
       } else if (command === "help") {
         showHelp();
         showStatus = false;
@@ -106,6 +115,7 @@ function completeCommand(line) {
     "status",
     "connect",
     "update",
+    "setup",
     "help",
     "exit",
   ];
@@ -175,6 +185,17 @@ async function updateFlow() {
   process.stdout.write(`${COLOR.yellow}Tailscale 업데이트를 시작합니다...${COLOR.reset}\n`);
   await updateTailscale();
   process.stdout.write(`${COLOR.green}Tailscale 업데이트가 완료되었습니다.${COLOR.reset}\n`);
+}
+
+function setupFlow() {
+  const result = setupCommand();
+  process.stdout.write(`${COLOR.green}tail-cli 설치 완료:${COLOR.reset} ${result.target}\n`);
+
+  if (!result.pathReady) {
+    process.stdout.write(`${COLOR.yellow}PATH에 ${result.binDir}가 없습니다.${COLOR.reset}\n`);
+    process.stdout.write("아래 줄을 ~/.bashrc 또는 ~/.zshrc에 추가한 뒤 터미널을 다시 열어주세요.\n\n");
+    process.stdout.write(`export PATH="$HOME/.local/bin:$PATH"\n`);
+  }
 }
 
 async function updateHostUser(host) {

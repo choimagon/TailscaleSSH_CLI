@@ -8,7 +8,7 @@
     "tail-cli": "bin/tail-cli.js"
   },
   "scripts": {
-    "check": "node --check bin/tail-cli.js && node --check lib/colors.js && node --check lib/config.js && node --check lib/prompt.js && node --check lib/ssh.js && node --check lib/tailscale.js && node --check lib/ui.js && node --check lib/update.js"
+    "check": "node --check bin/tail-cli.js && node --check lib/colors.js && node --check lib/config.js && node --check lib/prompt.js && node --check lib/setup.js && node --check lib/ssh.js && node --check lib/tailscale.js && node --check lib/ui.js && node --check lib/update.js"
   },
   "engines": {
     "node": ">=12"
